@@ -1,5 +1,9 @@
 # Akim AI
+
 ### Open-Source Municipal Data Intelligence Platform
+
+[![CI](https://github.com/DamirSmetov/Akim-AI/actions/workflows/ci.yml/badge.svg)](https://github.com/DamirSmetov/Akim-AI/actions/workflows/ci.yml)
+[![License: Apache 2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
 
 Akim AI is an open-source platform designed to help municipal authorities identify, analyze, and prioritize urban problems using Data Engineering, Machine Learning, and Large Language Models (LLMs).
 
@@ -29,14 +33,14 @@ Akim AI aims to address this problem by transforming fragmented public informati
 
 The platform is designed to integrate information from multiple publicly available sources:
 
-| Source | Purpose |
-|---|---|
-| Stat.gov.kz | Official statistical data |
-| Government Open APIs | Public government and municipal datasets |
-| Threads | Public discussions and reports about urban problems |
-| News Media | Information about local events and infrastructure issues |
-| OpenStreetMap | Geographical data and urban infrastructure mapping |
-| Other Public Sources | Additional municipal and publicly available datasets |
+| Source               | Purpose                                                  |
+| -------------------- | -------------------------------------------------------- |
+| Stat.gov.kz          | Official statistical data                                |
+| Government Open APIs | Public government and municipal datasets                 |
+| Threads              | Public discussions and reports about urban problems      |
+| News Media           | Information about local events and infrastructure issues |
+| OpenStreetMap        | Geographical data and urban infrastructure mapping       |
+| Other Public Sources | Additional municipal and publicly available datasets     |
 
 Data availability and collection methods depend on the terms of service, API access conditions, and applicable legislation.
 
@@ -61,20 +65,20 @@ See [Architecture Documentation](docs/architecture/overview.md).
 
 The proposed technology stack includes:
 
-| Component | Technology |
-|---|---|
-| Backend | Python, FastAPI |
-| Data Ingestion | Python, Scrapy, API Connectors |
-| Data Processing | Python, Polars |
-| Data Orchestration | Apache Airflow |
-| Object Storage | MinIO (S3-compatible) |
-| Analytical Database | ClickHouse |
-| Operational Database | PostgreSQL |
-| Vector Database | Qdrant |
-| Machine Learning | Scikit-learn, Hugging Face |
-| AI Integration | LLM, RAG |
-| Geospatial Data | OpenStreetMap |
-| Containerization | Docker |
+| Component            | Technology                     |
+| -------------------- | ------------------------------ |
+| Backend              | Python, FastAPI                |
+| Data Ingestion       | Python, Scrapy, API Connectors |
+| Data Processing      | Python, Polars                 |
+| Data Orchestration   | Apache Airflow                 |
+| Object Storage       | MinIO (S3-compatible)          |
+| Analytical Database  | ClickHouse                     |
+| Operational Database | PostgreSQL                     |
+| Vector Database      | Qdrant                         |
+| Machine Learning     | Scikit-learn, Hugging Face     |
+| AI Integration       | LLM, RAG                       |
+| Geospatial Data      | OpenStreetMap                  |
+| Containerization     | Docker                         |
 
 The technology stack is subject to change during development.
 
@@ -98,9 +102,50 @@ The project is designed around open-source development, transparency, responsibl
 
 ## Project Status
 
-Akim AI is currently in the planning and early development stage.
+Akim AI is in **early development**. A working prototype of one vertical slice (Bronze → Silver → Gold with an ML classifier and a dashboard) is available in [`prototype/`](prototype/). The full architecture (Airflow, ClickHouse, Qdrant, RAG assistant) is the roadmap.
 
-The architecture, technology stack, and documentation are being established. Individual components will be implemented incrementally.
+## Prototype
+
+The prototype runs on **synthetic** reports for Almaty (no real citizen data). It cleans and de-duplicates raw reports, classifies them into categories with a TF-IDF + logistic regression model, ranks problems by independent evidence and shows them on a dashboard with a map. Low-confidence predictions are flagged for a human operator.
+
+```bash
+git clone https://github.com/DamirSmetov/Akim-AI.git
+cd Akim-AI/prototype
+python -m venv .venv && source .venv/bin/activate   # Windows: .venv\Scripts\activate
+pip install -r requirements.txt
+streamlit run app.py
+```
+
+Run the checks used in CI: `pip install -r requirements-dev.txt && ruff check . && python -m pytest -q`
+
+![Dashboard screenshot](docs/screenshots/dashboard.png)
+
+Live demo: https://akim-ai-gl9xx7pyptrrjb6jrb4scc.streamlit.app
+
+## Team and Roles
+
+| Member      | GitHub         | Role                                       | Main contributions                                                       |
+| ----------- | -------------- | ------------------------------------------ | ------------------------------------------------------------------------ |
+| Damir       | @DamirSmetov   | Project lead, DevOps and open-source setup | CI workflow, Dependabot, templates, branch protection, releases          |
+| Yarmukhamed | @iarma1854-web | Data engineer                              | Synthetic Bronze data, Silver cleaning, priority ranking, pipeline tests |
+| Aibar       | @Qangibas      | ML engineer                                | Text classifier, confidence handling, model tests                        |
+| Tamirlan    | @tamirlanm     | App and documentation                      | Streamlit dashboard, market analysis, DPG checklist, pitch deck          |
+
+## Open-Source Practices
+
+- Licence: Apache 2.0 ([LICENSE](LICENSE), [NOTICE](NOTICE)).
+- Workflow: no direct pushes to `main`; feature branches, pull requests, one peer review, green CI. See [CONTRIBUTING.md](CONTRIBUTING.md).
+- Automation: GitHub Actions (ruff + pytest) and Dependabot for Python and Actions dependencies.
+- Community files: [Code of Conduct](CODE_OF_CONDUCT.md), [Security policy](SECURITY.md), issue and PR templates.
+- Documentation: [architecture](docs/architecture/overview.md), [market analysis](docs/market-analysis.md), [DPG checklist](docs/dpg-checklist.md), [privacy policy](docs/privacy-policy.md).
+
+## AI Usage
+
+AI tools were used as assistants; every contribution was reviewed by a human. Details: [docs/ai-usage.md](docs/ai-usage.md).
+
+## Dependency Licences
+
+Prototype dependencies are open source: pandas (BSD-3-Clause), scikit-learn (BSD-3-Clause), Streamlit (Apache-2.0). Planned components: FastAPI (MIT), Polars (MIT), Scrapy (BSD-3-Clause), Apache Airflow (Apache-2.0), ClickHouse (Apache-2.0), Qdrant (Apache-2.0), PostgreSQL (PostgreSQL Licence), MinIO (AGPL-3.0, used as a separate service). Data from third-party platforms is not redistributed; the repository contains only collection code and synthetic samples.
 
 ## Contributing
 
@@ -112,7 +157,7 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for contribution guidelines.
 
 ## License
 
-This project is intended to be distributed under the Apache License 2.0.
+Akim AI is distributed under the Apache License 2.0.
 
 See the [LICENSE](LICENSE) file for details.
 
