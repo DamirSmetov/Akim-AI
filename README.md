@@ -120,7 +120,7 @@ Run the checks used in CI: `pip install -r requirements-dev.txt && ruff check . 
 
 ![Dashboard screenshot](docs/screenshots/dashboard.png)
 
-Live demo: TODO-DEMO-LINK
+Live demo: https://akim-ai-gl9xx7pyptrrjb6jrb4scc.streamlit.app
 
 ## Team and Roles
 
